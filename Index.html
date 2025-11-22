@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+    body {
+        margin: 0;
+        background: #ffeff5;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 32px;
+        color: #d1005d;
+        margin-bottom: 20px;
+        animation: fadeIn 1.2s ease-out;
+    }
+
+    .btn {
+        padding: 14px 32px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff2d75;
+        color: white;
+        animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    #noBtn {
+        background: #333;
+        color: white;
+        position: relative;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-40vh) scale(1); opacity: 1; }
+        100% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    }
+
+    .heart {
+        position: fixed;
+        top: -10vh;
+        font-size: 25px;
+        animation: fall 3s linear forwards;
+        pointer-events: none;
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 22px;
+        color: #ad0050;
+        opacity: 0;
+        animation: fadeInText 2s forwards;
+    }
+
+    @keyframes fadeInText {
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you be mine? ❤️</h1>
+
+<button class="btn" id="yesBtn">Yes ❤️</button>
+<button class="btn" id="noBtn">No 😭</button>
+
+<p id="message"></p>
+
+<script>
+let noCount = 0;
+
+// NO BUTTON ESCAPE + DISAPPEAR AFTER 5 CLICKS
+document.getElementById("noBtn").addEventListener("click", () => {
+    noCount++;
+
+    if (noCount < 5) {
+        // Move randomly
+        const x = Math.random() * window.innerWidth * 0.6;
+        const y = Math.random() * window.innerHeight * 0.6;
+        const noBtn = document.getElementById("noBtn");
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    } else {
+        document.getElementById("noBtn").style.display = "none";
+    }
+});
+
+// YES BUTTON CELEBRATION
+document.getElementById("yesBtn").addEventListener("click", () => {
+    launchHearts();
+
+    document.getElementById("message").innerHTML =
+        "I don’t know what the future holds, but I know this—<br>you make everything feel softer, brighter, and worth choosing.<br>I’m really glad you said yes. ❤️";
+
+});
+
+// HEART RAIN
+function launchHearts() {
+    for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+        }, i * 80);
+    }
+}
+</script>
+</body>
+</html>
